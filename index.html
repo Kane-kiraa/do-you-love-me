@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Do You Love Me?</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Background ទី១៖ ប្រើរូបភាព beu.JPG 💖✨ */
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: url('./img/beu.JPG') center/cover no-repeat fixed; /* ដាក់រូប Background ទី១ */
+            overflow: hidden;
+            transition: all 1.5s ease-in-out; /* ធ្វើឲ្យការប្តូរ Background មានភាពរលូន */
+        }
+
+        /* Background ទី២៖ ប្រើរូបភាព end.JPG ពេលចុច No 🥀 */
+        body.dark-mode {
+            background: url('./img/end.JPG') center/cover no-repeat fixed; /* ដាក់រូប Background ទី២ */
+        }
+
+        /* ផ្នែកកាតកណ្តាល (បានកែឲ្យថ្លា និងឃើញ Background ច្បាស់) */
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1); /* កែពី 0.3 មក 0.1 ឲ្យកាន់តែថ្លា */
+            backdrop-filter: blur(5px);           /* កែពី 15px មក 5px បន្ថយភាពព្រាល */
+            -webkit-backdrop-filter: blur(5px);   /* កែពី 15px មក 5px */
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            padding: 40px 20px;
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 10;
+            width: 90%; 
+            max-width: 420px; 
+            transition: all 1s ease;
+        }
+
+        /* ទម្រង់កាតពេលងងឹត (Sad) */
+        .container.sad-box {
+            background: rgba(20, 20, 20, 0.6);
+            border-color: #576574;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+            animation: shake 0.5s ease; /* ញ័រពេលបែកបាក់ */
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-10px) rotate(-2deg); }
+            40%, 80% { transform: translateX(10px) rotate(2deg); }
+        }
+
+        h1 {
+            color: #ff385c;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            line-height: 1.4;
+            font-weight: 800;
+            text-shadow: 2px 2px 5px rgba(255, 255, 255, 0.8);
+            transition: color 0.3s ease;
+        }
+
+        /* អក្សរពេល Sad */
+        .sad-text {
+            color: #c8d6e5 !important;
+            text-shadow: none !important;
+        }
+
+        .gif-container img, .gif-container video {
+            width: 180px; 
+            height: 180px; 
+            object-fit: cover; 
+            border-radius: 50%; 
+            border: 4px solid white; 
+            margin-bottom: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+            transition: all 0.5s ease;
+            background-color: #fff;
+        }
+
+        .sad-img-border {
+            border-color: #576574 !important;
+            opacity: 0.8;
+            filter: grayscale(40%); 
+        }
+
+        .buttons {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        button {
+            padding: 12px 35px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s ease, background 0.3s ease;
+        }
+
+        #yes-btn {
+            background: linear-gradient(45deg, #ff4757, #ff6b81);
+            color: white;
+            box-shadow: 0 8px 25px rgba(255, 71, 87, 0.5);
+            animation: heartbeat 1.5s infinite;
+            position: relative;
+            z-index: 10;
+        }
+
+        #no-btn {
+            background: rgba(255, 255, 255, 0.8);
+            color: #2f3542;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            z-index: 5;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        #no-btn:hover {
+            background: #f1f2f6;
+            transform: scale(1.05);
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            25% { transform: scale(1.05); }
+            50% { transform: scale(1); }
+        }
+
+        #ending-message {
+            display: none;
+            text-align: center;
+        }
+
+        /* ភ្លៀងទឹកភ្នែកធ្លាក់យឺតៗ */
+        .falling-emoji {
+            position: fixed;
+            top: -10vh;
+            font-size: 2rem;
+            animation: heavy-rain linear forwards;
+            z-index: 100;
+            pointer-events: none;
+            opacity: 0.8;
+        }
+
+        @keyframes heavy-rain {
+            0% { transform: translateY(-10vh) scale(1); opacity: 0; }
+            10% { opacity: 1; }
+            100% { transform: translateY(110vh) scale(0.8); opacity: 0; }
+        }
+
+        @media (max-width: 380px) {
+            h1 { font-size: 1.6rem; }
+            button { padding: 10px 25px; font-size: 1.1rem; }
+            .gif-container img, .gif-container video { width: 150px; height: 150px; }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="love-song" src="hmm.mp3" preload="auto"></audio>
+
+    <div class="container" id="question-container">
+        <div class="gif-container">
+            <img id="main-img" src="./img/IMG_3372.jpeg" alt="Cute Dog">
+        </div>
+        <h1 id="main-title">Do You Love Me? 🥲</h1>
+        <div class="buttons">
+            <button id="yes-btn">Yes💖</button>
+            <button id="no-btn">No🙅‍♀️</button>
+        </div>
+    </div>
+
+    <div class="container" id="ending-message">
+        <div class="gif-container">
+            <video id="sad-ending-vid" src="Rose.mp4" autoplay loop muted playsinline></video>
+        </div>
+        <h1 class="sad-text">Again and again... 💔</h1>
+        <p style="color: #7f8fa6; margin-top: 10px; font-weight: 500; font-style: italic;">My heart shatters into pieces... 🥀🌧️</p>
+    </div>
+
+    <script>
+        const yesBtn = document.getElementById('yes-btn');
+        const noBtn = document.getElementById('no-btn');
+        const questionContainer = document.getElementById('question-container');
+        const endingMessage = document.getElementById('ending-message');
+        const loveSong = document.getElementById('love-song');
+        
+        const mainImg = document.getElementById('main-img');
+        const mainTitle = document.getElementById('main-title');
+        const endingVid = document.getElementById('sad-ending-vid');
+
+        let isRunning = false;
+
+        // Yes រត់
+        function moveYesButton() {
+            yesBtn.style.position = 'absolute';
+            const maxX = window.innerWidth - yesBtn.clientWidth - 40;
+            const maxY = window.innerHeight - yesBtn.clientHeight - 40;
+            
+            const x = Math.max(20, Math.random() * maxX);
+            const y = Math.max(20, Math.random() * maxY);
+            
+            yesBtn.style.left = `${x}px`;
+            yesBtn.style.top = `${y}px`;
+
+            if (!isRunning) {
+                mainTitle.innerHTML = "Am I not enough? 🥺";
+                mainTitle.style.color = "#ff4757"; 
+                isRunning = true;
+            }
+        }
+
+        yesBtn.addEventListener('mouseover', moveYesButton);
+        yesBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault(); 
+            moveYesButton();
+        });
+
+        // ភ្លៀងបេះដូងបែកបាក់ និងទឹកភ្នែក
+        function createSadRain() {
+            const emojis = ['💔', '💧', '🥀', '🌧️', '🌫️'];
+            for(let i = 0; i < 60; i++) {
+                setTimeout(() => {
+                    const drop = document.createElement('div');
+                    drop.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+                    drop.classList.add('falling-emoji');
+                    
+                    drop.style.left = Math.random() * 100 + 'vw';
+                    drop.style.fontSize = (Math.random() * 1.5 + 1) + 'rem';
+                    drop.style.animationDuration = (Math.random() * 4 + 4) + 's'; 
+                    
+                    document.body.appendChild(drop);
+                    
+                    setTimeout(() => {
+                        drop.remove();
+                    }, 8000);
+                }, i * 150); 
+            }
+        }
+
+        // ពេលចុច No ប្តូរ Background
+        noBtn.addEventListener('click', () => {
+            questionContainer.style.display = 'none';
+            endingMessage.style.display = 'block';
+            
+            // ហៅ Class ដែលមានរូប end.JPG មកបង្ហាញ
+            document.body.classList.add('dark-mode');
+            
+            endingMessage.classList.add('sad-box');
+            endingVid.classList.add('sad-img-border');
+            
+            createSadRain(); 
+            
+            loveSong.play().catch(error => {
+                console.log("Browser ទាមទារការចុចដើម្បីចាក់ភ្លេង:", error);
+            });
+        });
+    </script>
+
+</body>
+</html>
