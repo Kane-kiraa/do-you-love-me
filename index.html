@@ -207,14 +207,22 @@
 
         let isRunning = false;
 
-        // Yes រត់
+        // Yes រត់ (បានកែសម្រួលដើម្បីកុំឲ្យរត់ធ្លាក់បាត់)
         function moveYesButton() {
-            yesBtn.style.position = 'absolute';
-            const maxX = window.innerWidth - yesBtn.clientWidth - 40;
-            const maxY = window.innerHeight - yesBtn.clientHeight - 40;
+            yesBtn.style.position = 'fixed'; 
             
-            const x = Math.max(20, Math.random() * maxX);
-            const y = Math.max(20, Math.random() * maxY);
+            // កំណត់គែមសុវត្ថិភាព (Safe area) កុំឱ្យវារត់ទៅកៀនពេក
+            const padding = 50; 
+            const buttonWidth = yesBtn.offsetWidth;
+            const buttonHeight = yesBtn.offsetHeight;
+
+            // គណនាទីតាំងដែលវាអាចទៅរួច
+            const maxX = window.innerWidth - buttonWidth - padding;
+            const maxY = window.innerHeight - buttonHeight - padding;
+            
+            // ចាប់យកលេខ Random ចាប់ពី padding ឡើងទៅ
+            const x = Math.max(padding, Math.floor(Math.random() * maxX));
+            const y = Math.max(padding, Math.floor(Math.random() * maxY));
             
             yesBtn.style.left = `${x}px`;
             yesBtn.style.top = `${y}px`;
